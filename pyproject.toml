@@ -4,28 +4,24 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "roboride"
-version = "0.1.0"
-description = "Zero-dependency Python client for Roboride.cc live global robotaxi coverage, airport curbside pickup rules, and airport transfer prices (CC BY 4.0)."
+version = "0.2.0"
+description = "Zero-dependency Python client for Roboride.cc live global robotaxi coverage, airport curbside pickup rules, Winter 2026-27 ski resort airport transfer fares (136 routes), and holiday arrival quotes (CC BY 4.0)."
 readme = "README.md"
-license = "MIT"
+license = {text = "MIT"}
 authors = [{name = "Roboride.cc", email = "hello@roboride.cc"}]
 requires-python = ">=3.9"
-keywords = ["robotaxi", "waymo", "tesla-robotaxi", "zoox", "airport-transfers", "travel", "open-data", "mcp"]
+keywords = ["robotaxi", "waymo", "airport-transfers", "ski-transfers", "travel", "open-data", "mcp"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
-    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Topic :: Scientific/Engineering :: GIS",
-    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 
 [project.urls]
 Homepage = "https://roboride.cc"
-Dataset = "https://roboride.cc/data"
-Airports = "https://roboride.cc/airports"
-Repository = "https://github.com/founden-bot/global-airport-transfer-prices-2026"
-MCP = "https://github.com/founden-bot/roboride-mcp-server"
-
-[tool.setuptools.packages.find]
-where = ["src"]
+SkiTransfers = "https://roboride.cc/ski-transfers"
+HolidayRides = "https://roboride.cc/holiday-airport-rides"
+OpenData = "https://roboride.cc/data"
+Repository = "https://github.com/founden-bot/roboride-python"
