@@ -1,0 +1,97 @@
+"""Zero-dependency Python client for Roboride.cc live airport, ski transfer, and robotaxi open data (CC BY 4.0)."""
+from __future__ import annotations
+
+import csv
+import io
+import json
+import urllib.parse
+import urllib.request
+from typing import Any, Dict, List, Optional
+
+__version__ = "0.2.0"
+BASE_URL = "https://roboride.cc"
+_UA = f"roboride-python/{__version__} (+https://roboride.cc/data)"
+
+
+def _get_text(path: str, timeout: int = 15) -> str:
+    url = path if path.startswith("http") else f"{BASE_URL}{path}"
+    req = urllib.request.Request(url, headers={"User-Agent": _UA})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8")
+
+
+def get_ski_transfers(timeout: int = 15) -> Dict[str, Any]:
+    """Return the full CC BY 4.0 Winter 2026-27 Alpine, Canadian & US ski airport transfer dataset."""
+    return json.loads(_get_text("/data/ski-transfers.json", timeout=timeout))
+
+
+def find_ski_routes(
+    airport: Optional[str] = None,
+    resort: Optional[str] = None,
+    country: Optional[str] = None,
+    timeout: int = 15,
+) -> List[Dict[str, Any]]:
+    """Filter verified Alpine, Canadian & US ski transfer routes by IATA airport code, resort name, or country."""
+    data = get_ski_transfers(timeout=timeout)
+    out: List[Dict[str, Any]] = []
+    a_q = airport.strip().upper() if airport else None
+    r_q = resort.strip().lower() if resort else None
+    c_q = country.strip().lower() if country else None
+    for row in list(data.get("alpine_routes", [])) + list(data.get("us_routes", [])):
+        if a_q and str(row.get("airport", "")).upper() != a_q:
+            continue
+        if r_q and r_q not in str(row.get("resort", "")).lower() and r_q not in str(row.get("resort_slug", "")).lower():
+            continue
+        if c_q and c_q not in str(row.get("country", "United States")).lower():
+            continue
+        out.append(row)
+    return out
+
+
+def get_holiday_promo_codes(timeout: int = 15) -> Dict[str, Any]:
+    """Return live verified holiday airport transfer, lounge, luggage, and eSIM reader promo codes."""
+    return json.loads(_get_text("/data/holiday-promo-codes.json", timeout=timeout))
+
+
+def get_robotaxi_coverage(timeout: int = 15) -> Dict[str, Any]:
+    """Return live global robotaxi coverage across 45 cities and 73 airports."""
+    return json.loads(_get_text("/data/robotaxi-coverage.json", timeout=timeout))
+
+
+def get_airports(timeout: int = 15) -> List[Dict[str, str]]:
+    """Return global airport robotaxi curbside pickup rules and transfer availability as dicts."""
+    text = _get_text("/data/robotaxi-airports.csv", timeout=timeout)
+    return list(csv.DictReader(io.StringIO(text)))
+
+
+def get_arrival_quote(
+    airport: str,
+    place: str,
+    date: str,
+    time: str = "12:00",
+    passengers: int = 2,
+    bags: int = 2,
+    timeout: int = 20,
+) -> Dict[str, Any]:
+    """Request a live flight-arrival transfer quote from Roboride.cc."""
+    qs = urllib.parse.urlencode({
+        "airport": airport.lower(),
+        "place": place.lower(),
+        "date": date,
+        "time": time,
+        "passengers": passengers,
+        "bags": bags,
+    })
+    return json.loads(_get_text(f"/api/rides/arrival?{qs}", timeout=timeout))
+
+
+__all__ = [
+    "__version__",
+    "BASE_URL",
+    "get_ski_transfers",
+    "find_ski_routes",
+    "get_holiday_promo_codes",
+    "get_robotaxi_coverage",
+    "get_airports",
+    "get_arrival_quote",
+]
