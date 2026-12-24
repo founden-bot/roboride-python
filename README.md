@@ -1,4 +1,4 @@
-# roboride — Python Client for Live Robotaxi, Airport & Ski Transfer Data
+# roboride  -  Python Client for Live Robotaxi, Airport & Ski Transfer Data
 
 Zero-dependency Python client for [Roboride.cc](https://roboride.cc) CC BY 4.0 open datasets and live flight-arrival quote endpoints:
 
@@ -22,3 +22,11 @@ print(len(ski["alpine_routes"]), "Alpine/CA routes;", len(ski["us_routes"]), "US
 gva_chamonix = roboride.find_ski_routes(airport="GVA", resort="chamonix")
 promos = roboride.get_holiday_promo_codes()
 ```
+
+## Live Coverage (December 24, 2026)
+
+- **63 Global Robotaxi Cities:** [roboride.cc/cities](https://roboride.cc/cities)
+- **73 Global Airport Pickup & Transfer Guides:** [roboride.cc/airports](https://roboride.cc/airports)
+- **50 Airport Lounge Day-Pass Hubs:** [roboride.cc/lounges](https://roboride.cc/lounges)
+- **Live MCP Discovery Card:** [roboride.cc/.well-known/mcp.json](https://roboride.cc/.well-known/mcp.json)
+- **Partner & Open Data Hub:** [roboride.cc/partners](https://roboride.cc/partners)
