@@ -8,7 +8,7 @@ import urllib.parse
 import urllib.request
 from typing import Any, Dict, List, Optional
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 BASE_URL = "https://roboride.cc"
 _UA = f"roboride-python/{__version__} (+https://roboride.cc/data)"
 
@@ -95,3 +95,30 @@ __all__ = [
     "get_airports",
     "get_arrival_quote",
 ]
+
+
+def get_mcp_manifest(timeout: int = 15) -> Dict[str, Any]:
+    """Return the Roboride.cc Streamable HTTP MCP discovery card (/.well-known/mcp.json)."""
+    return json.loads(_get_text("/.well-known/mcp.json", timeout=timeout))
+
+
+def mcp_call(tool_name: str, arguments: Optional[Dict[str, Any]] = None, timeout: int = 15) -> Dict[str, Any]:
+    """Call a read-only tool on the public Roboride.cc MCP server (/api/mcp)."""
+    payload = {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {"name": tool_name, "arguments": arguments or {}},
+    }
+    req = urllib.request.Request(
+        f"{BASE_URL}/api/mcp",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "User-Agent": _UA,
+            "Content-Type": "application/json",
+            "Accept": "application/json, text/event-stream",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
