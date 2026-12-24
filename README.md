@@ -27,6 +27,6 @@ promos = roboride.get_holiday_promo_codes()
 
 - **63 Global Robotaxi Cities:** [roboride.cc/cities](https://roboride.cc/cities)
 - **73 Global Airport Pickup & Transfer Guides:** [roboride.cc/airports](https://roboride.cc/airports)
-- **50 Airport Lounge Day-Pass Hubs:** [roboride.cc/lounges](https://roboride.cc/lounges)
+- **158 Airport Lounge Day-Pass Hubs:** [roboride.cc/lounges](https://roboride.cc/lounges)
 - **Live MCP Discovery Card:** [roboride.cc/.well-known/mcp.json](https://roboride.cc/.well-known/mcp.json)
 - **Partner & Open Data Hub:** [roboride.cc/partners](https://roboride.cc/partners)
