@@ -8,7 +8,7 @@ import urllib.parse
 import urllib.request
 from typing import Any, Dict, List, Optional
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 BASE_URL = "https://roboride.cc"
 _UA = f"roboride-python/{__version__} (+https://roboride.cc/data)"
 
@@ -94,6 +94,10 @@ __all__ = [
     "get_robotaxi_coverage",
     "get_airports",
     "get_arrival_quote",
+    "get_us_airports_2027",
+    "get_conventions_2027",
+    "get_mcp_manifest",
+    "mcp_call",
 ]
 
 
@@ -122,3 +126,13 @@ def mcp_call(tool_name: str, arguments: Optional[Dict[str, Any]] = None, timeout
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def get_us_airports_2027(timeout: int = 15) -> Dict[str, Any]:
+    """Return the CC BY 4.0 2027 US Airport Robotaxi Pickup & Transfer Price dataset (73 US airports)."""
+    return json.loads(_get_text("/data/us-airport-robotaxi-2027.json", timeout=timeout))
+
+
+def get_conventions_2027(timeout: int = 15) -> Dict[str, Any]:
+    """Return the CC BY 4.0 Q1 2027 US Conventions Ground Transport dataset (CES, JPM, CFP, GDC, SXSW)."""
+    return json.loads(_get_text("/data/conventions-2027-transfers.json", timeout=timeout))
