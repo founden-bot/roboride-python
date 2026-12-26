@@ -1,37 +1,42 @@
-# roboride  -  Python Client for Live Robotaxi, Airport & Ski Transfer Data
+# roboride
 
-Zero-dependency Python client for [Roboride.cc](https://roboride.cc) CC BY 4.0 open datasets and live flight-arrival quote endpoints:
+Zero-dependency Python client for [Roboride.cc](https://roboride.cc) live open data (CC BY 4.0): **2027 US airport robotaxi pickup rules**, **73 US airports**, **13 Q1 2027 conventions** (CES 2027 Las Vegas, JPM Healthcare San Francisco, CFP National Championship Allegiant Stadium, GDC, SXSW Austin), **158 airport lounge pass hubs**, and the public read-only MCP server.
 
-- **Winter 2026-27 Ski Airport Transfers** (`get_ski_transfers()`): 136 verified routes across 19 Alpine, Canadian & US ski airports (GVA, ZRH, INN, SZG, LYS, TRN, GNB, CMF, MUC, MXP, VCE, VRN, BCN, YVR, DEN, EGE, SLC, JAC, RNO) to 94 ski resorts. Live quoting at [roboride.cc/ski-transfers](https://roboride.cc/ski-transfers).
-- **Verified Holiday Promo Codes** (`get_holiday_promo_codes()`): Live verified airport transfer, car rental, lounge pass, and eSIM reader codes including Kiwitaxi code `Roboride` (valid through Jan 10, 2027) at [roboride.cc/deals](https://roboride.cc/deals).
-- **Global Robotaxi Coverage & Airport Pickups** (`get_robotaxi_coverage()`, `get_airports()`): Waymo, Zoox, Tesla Robotaxi, Apollo Go, and WeRide geofences across 45 cities and 73 global airports.
-- **Streamable HTTP MCP Server**: Connect AI assistants directly with zero authentication at `https://roboride.cc/api/mcp` (`cc.roboride/robotaxi-coverage`).
-
-## Quickstart
+## Install
 
 ```bash
 pip install roboride
 ```
 
+## Quick Start (2027 US Airports & Conventions)
+
 ```python
 import roboride
 
-ski = roboride.get_ski_transfers()
-print(len(ski["alpine_routes"]), "Alpine/CA routes;", len(ski["us_routes"]), "US routes")
+# 73 US airports: Waymo/Zoox/Tesla Robotaxi status, terminal doors & transfer prices
+airports_2027 = roboride.get_us_airports_2027()
 
-gva_chamonix = roboride.find_ski_routes(airport="GVA", resort="chamonix")
-promos = roboride.get_holiday_promo_codes()
+# 13 Q1 2027 US conventions: CES 2027 (LAS), CFP Championship (LAS), JPM (SFO), GDC (SFO), SXSW (AUS)
+conventions = roboride.get_conventions_2027()
+
+# Call live MCP tools directly
+las = roboride.mcp_call("check_airport_robotaxi", {"airport": "LAS"})
 ```
 
-## Live Coverage (December 24, 2026)
+## January 2027 5-Hub US Airport Robotaxi Matrix
 
-- **63 Global Robotaxi Cities:** [roboride.cc/cities](https://roboride.cc/cities)
-- **73 Global Airport Pickup & Transfer Guides:** [roboride.cc/airports](https://roboride.cc/airports)
-- **158 Airport Lounge Day-Pass Hubs:** [roboride.cc/lounges](https://roboride.cc/lounges)
-- **Live MCP Discovery Card:** [roboride.cc/.well-known/mcp.json](https://roboride.cc/.well-known/mcp.json)
-- **Partner & Open Data Hub:** [roboride.cc/partners](https://roboride.cc/partners)
+| Airport | Robotaxi Status (Jan 2027) | Exact Pickup Zone & Catch | Live Hub |
+| :--- | :--- | :--- | :--- |
+| **Las Vegas (LAS)** | Zoox public (6am-3am); Waymo phased; Vegas Loop intermittent | Zoox T1 Level 0 (E Gates) & T3 Door 55 (carry-on cabin); Waymo T1/T3 Level 0; Zone 3 LVCC taxi flat rate $31.25 | [LAS Airport](https://roboride.cc/airports/las) · [CES 2027 Guide](https://roboride.cc/blog/ces-2027-us-airport-robotaxi-pickup-guide) |
+| **Phoenix (PHX)** | Waymo 24/7 curbside (all riders) | T3 & T4 Level 1 outer curb South Door 8 + 24th/44th St Sky Train; commercial freeways paused since Nov 2026 | [PHX Airport](https://roboride.cc/airports/phx) |
+| **San Francisco (SFO)** | Waymo phased (off domestic curbs) | Invite-only; AirTrain to Rental Car Center (~15 min) or Grand Hyatt valet (~10 min), or Intl Courtyard G Level 1 | [SFO Airport](https://roboride.cc/airports/sfo) |
+| **Los Angeles (LAX)** | No terminal pickup | Shuttle/walk outside airport perimeter to LAX-it or Aviation/Century Metro Transit Center | [LAX Airport](https://roboride.cc/airports/lax) |
+| **Austin (AUS)** | No terminal pickup | Waymo operates only inside Uber (excludes AUS trips); Tesla Robotaxi excludes AUS | [AUS Airport](https://roboride.cc/airports/aus) |
 
-## CES 2027 & January 2027 US Airport Robotaxi Pickups (Updated December 25, 2026)
-
-- **[CES 2027 Airport Robotaxi Guide: LAS, PHX, SFO, LAX & AUS](https://roboride.cc/blog/ces-2027-us-airport-robotaxi-pickup-guide):** Verified terminal doors and geofence limits for Las Vegas (Zoox T1 Level 0 / T3 Door 55, Waymo phased, Vegas Loop intermittent), Phoenix (Waymo 24/7 curb with freeways paused), San Francisco (Waymo off domestic curbs via AirTrain), Los Angeles (no LAX terminal pickups), and Austin (Uber-Waymo & Tesla excluded), with pre-booked airport transfers, pay-per-visit lounge hubs, and travel insurance comparisons.
-- **5-Hub Airport Lounge Day Passes:** [LAS](https://roboride.cc/lounges/las) · [PHX](https://roboride.cc/lounges/phx) · [SFO](https://roboride.cc/lounges/sfo) · [LAX](https://roboride.cc/lounges/lax) · [AUS](https://roboride.cc/lounges/aus)
+## Interactive Tools & Live Feeds
+- **2027 US Airport Transfer vs Rideshare Calculator:** https://roboride.cc/airport-transfer-calculator
+- **Q1 2027 US Conventions Hub (CES, CFP, JPM, GDC, SXSW):** https://roboride.cc/conventions
+- **CES 2027 Las Vegas Airport to LVCC Shuttle & Transfer Timetable:** https://roboride.cc/blog/las-vegas-airport-to-convention-center-ces-shuttle
+- **CFP National Championship (Jan 25, 2027) LAS to Allegiant Stadium & Hotels:** https://roboride.cc/blog/las-vegas-airport-to-allegiant-stadium-uber-taxi-shuttle
+- **Pay-Per-Visit Airport Lounge Day Passes (158 hubs):** https://roboride.cc/lounges
+- **Open Data & Public MCP Endpoint:** https://roboride.cc/data · https://roboride.cc/.well-known/mcp.json
