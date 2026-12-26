@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "roboride"
-version = "0.3.0"
-description = "Zero-dependency Python client for Roboride.cc: 63 global robotaxi cities, 73 airports, 158 airport lounge hubs, Winter 2026-27 ski transfers, and public MCP tools (CC BY 4.0)."
+version = "0.4.0"
+description = "Zero-dependency Python client for Roboride.cc: 2027 US airport robotaxi pickup rules (LAS/PHX/SFO/LAX/AUS), CES & Q1 2027 conventions transfers, 158 airport lounge hubs, and public MCP tools (CC BY 4.0)."
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Roboride.cc", email = "hello@roboride.cc"}]
@@ -24,6 +24,9 @@ Homepage = "https://roboride.cc"
 Airports = "https://roboride.cc/airports"
 Lounges = "https://roboride.cc/lounges"
 SkiTransfers = "https://roboride.cc/ski-transfers"
+Calculator = "https://roboride.cc/airport-transfer-calculator"
+Conventions2027 = "https://roboride.cc/conventions"
+CES2027Guide = "https://roboride.cc/blog/ces-2027-us-airport-robotaxi-pickup-guide"
 OpenData = "https://roboride.cc/data"
 Partners = "https://roboride.cc/partners"
 MCP = "https://roboride.cc/.well-known/mcp.json"
