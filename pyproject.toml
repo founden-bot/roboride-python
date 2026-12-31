@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "roboride"
-version = "0.4.0"
-description = "Zero-dependency Python client for Roboride.cc: 2027 US airport robotaxi pickup rules (LAS/PHX/SFO/LAX/AUS), CES & Q1 2027 conventions transfers, 158 airport lounge hubs, and public MCP tools (CC BY 4.0)."
+version = "0.5.0"
+description = "Zero-dependency Python client for Roboride.cc: January 2027 global airport transfer total-fare comparisons (138 airports), Waymo/Zoox pickup rules, luggage storage, ski transfers, and read-only MCP tools (CC BY 4.0)."
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Roboride.cc", email = "hello@roboride.cc"}]
 requires-python = ">=3.9"
-keywords = ["robotaxi", "waymo", "airport-transfers", "airport-lounges", "ski-transfers", "travel", "open-data", "mcp"]
+keywords = ["robotaxi", "waymo", "zoox", "airport-transfers", "airport-lounges", "luggage-storage", "ski-transfers", "travel", "open-data", "mcp"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -21,13 +21,17 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://roboride.cc"
+Calculator = "https://roboride.cc/airport-transfer-calculator"
+HolidayHub = "https://roboride.cc/holiday-airport-rides"
+LuggageStorage = "https://roboride.cc/luggage-storage"
 Airports = "https://roboride.cc/airports"
 Lounges = "https://roboride.cc/lounges"
 SkiTransfers = "https://roboride.cc/ski-transfers"
-Calculator = "https://roboride.cc/airport-transfer-calculator"
 Conventions2027 = "https://roboride.cc/conventions"
-CES2027Guide = "https://roboride.cc/blog/ces-2027-us-airport-robotaxi-pickup-guide"
 OpenData = "https://roboride.cc/data"
-Partners = "https://roboride.cc/partners"
 MCP = "https://roboride.cc/.well-known/mcp.json"
+Codeberg = "https://codeberg.org/roboride/roboride-python"
 Repository = "https://github.com/founden-bot/roboride-python"
+
+[tool.setuptools.packages.find]
+include = ["roboride*"]
