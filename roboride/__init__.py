@@ -8,7 +8,7 @@ import urllib.parse
 import urllib.request
 from typing import Any, Dict, List, Optional
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 BASE_URL = "https://roboride.cc"
 _UA = f"roboride-python/{__version__} (+https://roboride.cc/data)"
 
@@ -98,6 +98,9 @@ __all__ = [
     "get_conventions_2027",
     "get_mcp_manifest",
     "mcp_call",
+    "get_holiday_airport_services",
+    "get_ride_quote",
+    "compare_airport_transfer",
 ]
 
 
@@ -136,3 +139,34 @@ def get_us_airports_2027(timeout: int = 15) -> Dict[str, Any]:
 def get_conventions_2027(timeout: int = 15) -> Dict[str, Any]:
     """Return the CC BY 4.0 Q1 2027 US Conventions Ground Transport dataset (CES, JPM, CFP, GDC, SXSW)."""
     return json.loads(_get_text("/data/conventions-2027-transfers.json", timeout=timeout))
+
+
+def get_holiday_airport_services(timeout: int = 15) -> Dict[str, Any]:
+    """Return live January 2027 holiday airport rail, lounge, parking, and luggage storage data (73 hubs)."""
+    return json.loads(_get_text("/data/holiday-airport-services.json", timeout=timeout))
+
+
+def get_ride_quote(
+    from_lat: float,
+    from_lng: float,
+    to_lat: float,
+    to_lng: float,
+    passengers: int = 2,
+    bags: int = 1,
+    timeout: int = 20,
+) -> Dict[str, Any]:
+    """Request a live A-to-B road-routed robotaxi and pre-booked transfer quote from Roboride.cc."""
+    qs = urllib.parse.urlencode({
+        "fromLat": from_lat,
+        "fromLng": from_lng,
+        "toLat": to_lat,
+        "toLng": to_lng,
+        "passengers": passengers,
+        "bags": bags,
+    })
+    return json.loads(_get_text(f"/api/rides/quote?{qs}", timeout=timeout))
+
+
+def compare_airport_transfer(airport: str, timeout: int = 20) -> Dict[str, Any]:
+    """Compare robotaxi, Uber 1.5x/2.0x surge, and fixed-fare private transfer via the public MCP endpoint."""
+    return mcp_call("compare_airport_transfer_vs_rideshare", {"airport": airport.upper()}, timeout=timeout)
