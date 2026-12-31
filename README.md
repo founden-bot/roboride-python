@@ -1,42 +1,57 @@
-# roboride
+# roboride — January 2027 Airport Transfer & Autonomous-Ride Pricing Client
 
-Zero-dependency Python client for [Roboride.cc](https://roboride.cc) live open data (CC BY 4.0): **2027 US airport robotaxi pickup rules**, **73 US airports**, **13 Q1 2027 conventions** (CES 2027 Las Vegas, JPM Healthcare San Francisco, CFP National Championship Allegiant Stadium, GDC, SXSW Austin), **158 airport lounge pass hubs**, and the public read-only MCP server.
+Zero-dependency Python client for **[Roboride.cc](https://roboride.cc/)** live open data (CC BY 4.0) and public read-only MCP endpoints (`POST https://roboride.cc/api/mcp` and `POST https://roboride.cc/api/mcp/rides`).
 
-## Install
+Compare **commercial autonomous robotaxis (Waymo, Zoox)**, **UberX/UberXL average vs. 1.5x–2.0x holiday surge**, **verified pre-booked fixed-fare private transfers across 138 global airports**, **airport luggage storage**, **VIP lounges & Fast Track**, and **Winter 2026–27 ski transfers** — verified **31 December 2026**.
 
 ```bash
 pip install roboride
 ```
 
-## Quick Start (2027 US Airports & Conventions)
+## Quick Start
 
 ```python
 import roboride
 
-# 73 US airports: Waymo/Zoox/Tesla Robotaxi status, terminal doors & transfer prices
-airports_2027 = roboride.get_us_airports_2027()
+# 1. Compare Waymo/Zoox vs. surged Uber vs. fixed private sedan at LAS (CES 2027)
+las = roboride.compare_airport_transfer("LAS")
 
-# 13 Q1 2027 US conventions: CES 2027 (LAS), CFP Championship (LAS), JPM (SFO), GDC (SFO), SXSW (AUS)
-conventions = roboride.get_conventions_2027()
+# 2. Fetch live A-to-B road-routed robotaxi & transfer quote (LAS -> LVCC)
+quote = roboride.get_ride_quote(36.0840, -115.1537, 36.1317, -115.1518, passengers=2, bags=2)
 
-# Call live MCP tools directly
-las = roboride.mcp_call("check_airport_robotaxi", {"airport": "LAS"})
+# 3. Pull 2027 US airport robotaxi pickup rules, Q1 conventions & active promo codes
+us_airports = roboride.get_us_airports_2027()
+promos = roboride.get_holiday_promo_codes()
+ski = roboride.find_ski_routes(airport="GVA", resort="Chamonix")
 ```
 
-## January 2027 5-Hub US Airport Robotaxi Matrix
+## Verified January 2027 Total-Fare Airport Comparison (Read 31 Dec 2026)
 
-| Airport | Robotaxi Status (Jan 2027) | Exact Pickup Zone & Catch | Live Hub |
-| :--- | :--- | :--- | :--- |
-| **Las Vegas (LAS)** | Zoox public (6am-3am); Waymo phased; Vegas Loop intermittent | Zoox T1 Level 0 (E Gates) & T3 Door 55 (carry-on cabin); Waymo T1/T3 Level 0; Zone 3 LVCC taxi flat rate $31.25 | [LAS Airport](https://roboride.cc/airports/las) · [CES 2027 Guide](https://roboride.cc/blog/ces-2027-us-airport-robotaxi-pickup-guide) |
-| **Phoenix (PHX)** | Waymo 24/7 curbside (all riders) | T3 & T4 Level 1 outer curb South Door 8 + 24th/44th St Sky Train; commercial freeways paused since Nov 2026 | [PHX Airport](https://roboride.cc/airports/phx) |
-| **San Francisco (SFO)** | Waymo phased (off domestic curbs) | Invite-only; AirTrain to Rental Car Center (~15 min) or Grand Hyatt valet (~10 min), or Intl Courtyard G Level 1 | [SFO Airport](https://roboride.cc/airports/sfo) |
-| **Los Angeles (LAX)** | No terminal pickup | Shuttle/walk outside airport perimeter to LAX-it or Aviation/Century Metro Transit Center | [LAX Airport](https://roboride.cc/airports/lax) |
-| **Austin (AUS)** | No terminal pickup | Waymo operates only inside Uber (excludes AUS trips); Tesla Robotaxi excludes AUS | [AUS Airport](https://roboride.cc/airports/aus) |
+| Airport | Robotaxi Pickup Status | Uber Avg | Uber 1.5x Surge | Uber 2.0x Surge | Fixed Private Sedan From | Live Roboride Guide |
+| :--- | :--- | ---: | ---: | ---: | ---: | :--- |
+| **LAS** (Las Vegas) | Zoox curbside public (6am–3am); Waymo eligible | $26 | $39.00 | $52.00 | **$33** (Welcome Pickups) | [LAS Hub](https://roboride.cc/airports/las) · [CES Guide](https://roboride.cc/blog/ces-2027-us-airport-robotaxi-pickup-guide) |
+| **PHX** (Phoenix) | Waymo curbside public 24/7 (Sky Train) | $22 | $33.00 | $44.00 | **$67** (Viator) | [PHX Hub](https://roboride.cc/airports/phx) · [PHX Bags](https://roboride.cc/luggage-storage/phx) |
+| **SFO** (San Francisco) | Waymo Courtyard G / AirTrain (select riders) | $47 | $70.50 | $94.00 | **$64** (Welcome Pickups) | [SFO Hub](https://roboride.cc/airports/sfo) · [SFO Bags](https://roboride.cc/luggage-storage/sfo) |
+| **LAX** (Los Angeles) | Not yet at curb (Waymo citywide) | $57 | $85.50 | $114.00 | **$75** (Welcome Pickups) | [LAX Hub](https://roboride.cc/airports/lax) · [LAX Bags](https://roboride.cc/luggage-storage/lax) |
+| **DEN** (Denver) | Not available (Sundance Jan 21–31) | $55 | $82.50 | $110.00 | **$88** (Welcome Pickups) | [DEN Hub](https://roboride.cc/airports/den) · [Sundance Bus vs Taxi](https://roboride.cc/blog/denver-airport-to-boulder-bus-taxi-uber-sundance) |
+| **JFK** (New York) | Not available | $70+ taxi | — | — | **$99** (Welcome Pickups) | [JFK Hub](https://roboride.cc/airports/jfk) · [JFK Bags](https://roboride.cc/luggage-storage/jfk) |
+| **LHR** (London Heathrow) | Not available | — | — | — | **£63** (Welcome Pickups) | [LHR Hub](https://roboride.cc/airports/lhr) |
+| **CDG** (Paris CDG) | Not available | — | — | — | **€62** (Airport Transfer Portal) / **€73** (Welcome) | [CDG Hub](https://roboride.cc/airports/cdg) |
+| **GVA** (Geneva Alps) | Not available | — | — | — | **€59** city / coach **€19** Chamonix | [Alps Ski Transfers](https://roboride.cc/ski-transfers) |
+| **HND** (Tokyo Haneda) | Not available | — | — | — | **€73** (Airport Transfer Portal) / **€87** (Welcome) | [HND Hub](https://roboride.cc/airports/hnd) |
 
-## Interactive Tools & Live Feeds
-- **2027 US Airport Transfer vs Rideshare Calculator:** https://roboride.cc/airport-transfer-calculator
-- **Q1 2027 US Conventions Hub (CES, CFP, JPM, GDC, SXSW):** https://roboride.cc/conventions
-- **CES 2027 Las Vegas Airport to LVCC Shuttle & Transfer Timetable:** https://roboride.cc/blog/las-vegas-airport-to-convention-center-ces-shuttle
-- **CFP National Championship (Jan 25, 2027) LAS to Allegiant Stadium & Hotels:** https://roboride.cc/blog/las-vegas-airport-to-allegiant-stadium-uber-taxi-shuttle
-- **Pay-Per-Visit Airport Lounge Day Passes (158 hubs):** https://roboride.cc/lounges
-- **Open Data & Public MCP Endpoint:** https://roboride.cc/data · https://roboride.cc/.well-known/mcp.json
+## Active January–June 2027 Travel Promo Codes
+
+- **Kiwitaxi** (`Roboride`): 5% off airport & ski transfers through **2027-01-10** — [Holiday Airport Rides](https://roboride.cc/holiday-airport-rides)
+- **Bounce** (`ROBORIDE`) & **Qeepl** (`ROBORIDE`): 5% off luggage storage near Waymo/Zoox pickups & airports — [Luggage Storage Directory](https://roboride.cc/luggage-storage)
+- **Radical Storage** (`blog10`): 10% off luggage storage — [Luggage Storage Directory](https://roboride.cc/luggage-storage)
+- **Airport.Online** (`ROBORIDE` lounges / `ROBORIDEFAST` Fast Track): 5% off through **2027-06-01** — [Airport Lounges](https://roboride.cc/lounges) · [Fast Track Study](https://roboride.cc/blog/airport-fast-track-price-by-airport-worth-it)
+- **Ubigi** (`SNOWY`, 15% off to **2027-01-04**), **Yesim** (`YESIMX`, 20% off), **Airalo** (`NEWTOAIRALO15`, 15% off), **Omio** (`FIRSTTRIP10`, 10% off to **2027-03-31**) — [All Deals](https://roboride.cc/deals)
+
+## Interactive Calculators & Open Data Links
+
+- [2027 Airport Transfer vs. Rideshare & Robotaxi Calculator](https://roboride.cc/airport-transfer-calculator)
+- [New Year & January 2027 Airport Rides Hub](https://roboride.cc/holiday-airport-rides)
+- [Waymo Cost Calculator](https://roboride.cc/waymo-cost-calculator)
+- [Q1 2027 US Conventions Ground Transport Guide](https://roboride.cc/conventions)
+- [Open Data CSV/JSON & MCP Docs](https://roboride.cc/data) · [Codeberg 138-Airport Benchmark](https://codeberg.org/roboride/global-airport-transfer-prices-2026/src/branch/main/JANUARY-2027-TOTAL-FARE-BENCHMARK.md)
